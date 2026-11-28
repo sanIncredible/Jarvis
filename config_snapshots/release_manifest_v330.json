@@ -22,8 +22,8 @@
       "match": true
     },
     "exited_stocks_manager.py": {
-      "local_sha256": "7ec946e5ede6846d5fe0490e1f31cca94340f26ce69c4aee4f2edbe9b7fb1166",
-      "oci_sha256": "7ec946e5ede6846d5fe0490e1f31cca94340f26ce69c4aee4f2edbe9b7fb1166",
+      "local_sha256": "70bb05df3876a6f8952853e9c29991a89abc3682e794a854ac51e7448831c1b6",
+      "oci_sha256": "70bb05df3876a6f8952853e9c29991a89abc3682e794a854ac51e7448831c1b6",
       "match": true
     },
     "intraday_breadth_monitor.py": {
