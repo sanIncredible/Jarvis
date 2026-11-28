@@ -1,10 +1,10 @@
 {
-  "release_tag": "v3.3.0-strict",
+  "release_tag": "v3.4.0-strict",
   "config_version": "v3.4.0-strict",
   "config_hash": "30a84ebf",
   "watchlist_hash": "3472a7cf",
   "evaluated_files_count": 22,
-  "all_matched": false,
+  "all_matched": true,
   "files": {
     "candidate_scanner.py": {
       "local_sha256": "f1e31d4d1d1e3da03d5ec072562615d42625fc6eafac6f6e350fd3966821160b",
@@ -48,8 +48,8 @@
     },
     "shadow_execution_engine.py": {
       "local_sha256": "b7bc9ad54e8d67e38e93c4183cc7c3fd05c4cd20d20bc466bcdd67a3f057e028",
-      "oci_sha256": "028c571a813f7720bf20b5a1b828b29ad888a4fcf46cbed32dfb7e1faf51a6ae",
-      "match": false
+      "oci_sha256": "b7bc9ad54e8d67e38e93c4183cc7c3fd05c4cd20d20bc466bcdd67a3f057e028",
+      "match": true
     },
     "sync_earnings_calendar.py": {
       "local_sha256": "6f99b03798b6d8092b1357f4b3c41560dba351c9e0c6e9f80143d4e655bf5307",
@@ -78,13 +78,13 @@
     },
     "test_phase1_harden_v33.py": {
       "local_sha256": "9e38945664bbbd7a22f05cbd3b9919f1d2473d8e8472282b296ea7b2c2685c69",
-      "oci_sha256": "d8a6072521762af0e0e6519a8b9e0755fc717b7229a611dff0f5c896fdd85b82",
-      "match": false
+      "oci_sha256": "9e38945664bbbd7a22f05cbd3b9919f1d2473d8e8472282b296ea7b2c2685c69",
+      "match": true
     },
     "tod_volume_profile.py": {
       "local_sha256": "97d083fff865f5bb5c9ec7a46c70a24967ea696ca38169ae026506c6d97c7c08",
-      "oci_sha256": "NOT_ON_REMOTE",
-      "match": false
+      "oci_sha256": "97d083fff865f5bb5c9ec7a46c70a24967ea696ca38169ae026506c6d97c7c08",
+      "match": true
     },
     "token_hub.py": {
       "local_sha256": "4445341c17f08b4a7f5e216a53ea86a713197c4b51912354ec44209d37b8016a",
@@ -98,8 +98,8 @@
     },
     "upstox_tablet_scanner.py": {
       "local_sha256": "256155381ca92c0c319044dacf9f22cb6594ba420858df6a2906fe4c13ff1bd4",
-      "oci_sha256": "18ddb72e6d081648ae6a196c3a94bd49df8a605951db5e4674c8744bb260f030",
-      "match": false
+      "oci_sha256": "256155381ca92c0c319044dacf9f22cb6594ba420858df6a2906fe4c13ff1bd4",
+      "match": true
     },
     "upstox_websocket_feed.py": {
       "local_sha256": "eb99cd9bb9cb5a39a1df3bea91e31b50aff7f31c540d56e754f1e0ae762d3e77",
