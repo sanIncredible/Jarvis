@@ -151,6 +151,11 @@ def classify_exit_reason_and_insight(
     Diagnoses exact trailing rule or stop trigger and institutional post-mortem insight.
     """
     rule_upper = (last_trail_rule or "").upper()
+    # A trailing rule only exists after the trade was in profit (EMA trails need >= +1.5R, locks >= +2R), so it can never
+    # be the reason a trade closed at a loss. Journal setup notes such as "10 EMA Coil Breakout" used to be read as an
+    # exit rule and labelled big losers "10 EMA STRUCTURAL TRAIL".
+    if realized_r < -0.8:
+        rule_upper = ""
 
     if explicit_reason:
         reason = explicit_reason
@@ -166,6 +171,8 @@ def classify_exit_reason_and_insight(
         reason = "🟢 10 EMA STRUCTURAL TRAIL"
     elif "20 EMA" in rule_upper:
         reason = "🟢 20 EMA STRUCTURAL TRAIL"
+    elif realized_r < -1.5:
+        reason = "🚨 STOP OVERSHOOT"   # constant label: analytics buckets exit_reason by exact string
     elif initial_sl > 0 and abs(exit_p - initial_sl) / max(1.0, initial_sl) < 0.015:
         reason = "🛑 INITIAL STOP LOSS"
     elif realized_r <= -0.8:
@@ -176,7 +183,10 @@ def classify_exit_reason_and_insight(
         reason = "🛑 STOP LOSS HIT"
 
     # Institutional Post-Mortem Insight
-    if realized_r >= 3.0:
+    if realized_r < -1.5:
+        insight = (f"🚨 Stop NOT honored: loss of {realized_r:.1f}R is far beyond the -1R plan. "
+                   f"Check for an untracked/unmonitored position, a gap through the stop, or a late manual exit.")
+    elif realized_r >= 3.0:
         insight = f"🏆 Super-Winner (+{realized_r:.1f}R). Trailing stop held through pullbacks and locked in multi-R expansion."
     elif "30% PROFIT CAP" in reason:
         insight = f"🛡️ Profit Cap locked 70% of peak gains (+{peak_r:.1f}R). Prevented profit give-back on trend exhaustion."
@@ -204,7 +214,9 @@ def record_trade_post_mortem(
     broker: Optional[str] = None,
     notes: Optional[str] = None,
     meta: Optional[Dict[str, Any]] = None,
-    dispatch_telegram: bool = True
+    dispatch_telegram: bool = True,
+    exit_source: Optional[str] = None,
+    source: str = "engine"
 ) -> Dict[str, Any]:
     """
     Records a completed trade post-mortem row to trade_log.csv and trade_log.json.
@@ -232,10 +244,33 @@ def record_trade_post_mortem(
     entry_p = clean_float(meta.get("entry_price"), float(exit_price or 0.0))
     exit_p = clean_float(exit_price, entry_p)
 
-    initial_sl = clean_float(meta.get("initial_sl") or meta.get("sl"), 0.0)
+    # R BASE = the ORIGINAL stop only. This used to fall back to meta["sl"] (the current, ratcheted stop) when the
+    # original was missing, which produced rows like KIMS initial_sl=795 / realized_r nonsense. Now: tracked original
+    # -> Journal.xlsx open-position stop -> unknown (row flagged r_valid=False instead of inventing an R).
+    initial_sl = clean_float(meta.get("initial_sl"), 0.0)
+    _locked = bool(meta.get("initial_sl_locked"))
+    r_base_source = ("locked" if _locked else "tracked_unlocked") if initial_sl > 0 else ""
+    if initial_sl >= entry_p:
+        initial_sl, r_base_source = 0.0, ""
+    if not _locked:
+        # An UNLOCKED tracked stop is a guess left by older code (COHANCE carried 333 against a 475.98 entry while the
+        # Journal's original stop was 468.84 => R off by ~20x). The Journal's original stop outranks it.
+        try:
+            from order_engine import _journal_open_stop
+            _js = float(_journal_open_stop(sym) or 0.0)
+            if 0 < _js < entry_p:
+                initial_sl, r_base_source = _js, "journal_open_stop"
+        except Exception:
+            pass
+        # no Journal value: an unlocked tracked stop is only usable if it is plausible (a swing stop <= 20% away)
+        if r_base_source == "tracked_unlocked" and entry_p > 0 and (entry_p - initial_sl) / entry_p > 0.20:
+            initial_sl, r_base_source = 0.0, ""
     final_sl = clean_float(meta.get("sl") or meta.get("recommended_sl"), exit_p)
     highest_ltp = clean_float(meta.get("highest_ltp"), max(entry_p, exit_p))
     last_trail_rule = str(meta.get("last_trail_rule") or meta.get("action_badge") or "")
+    # which rule/rung set the stop that finally ended the trade (recorded by ratchet_broker_stop_loss)
+    stop_history = [h for h in (meta.get("stop_history") or []) if isinstance(h, dict)]
+    exit_stop_rule = str(stop_history[-1].get("rule")) if stop_history else str(meta.get("last_stop_rule") or "")
 
     entry_date_str = str(meta.get("entry_date") or "").strip()
     if entry_date_str:
@@ -252,12 +287,19 @@ def record_trade_post_mortem(
     pnl_inr = round((exit_p - entry_p) * qty, 2)
     pnl_pct = round(((exit_p - entry_p) / entry_p) * 100, 2) if entry_p > 0 else 0.0
 
-    risk_per_share = max(1.0, entry_p - initial_sl) if (initial_sl > 0 and initial_sl < entry_p) else round(entry_p * 0.03, 2)
+    r_valid = bool(0 < initial_sl < entry_p)
+    # no Rs1 floor on R (it turned SAGILITY's 0.68 into 1.0); an unknown original stop is flagged, not guessed silently
+    risk_per_share = max(0.05, entry_p - initial_sl) if r_valid else round(max(entry_p, 0.01) * 0.03, 2)
     realized_r = round((exit_p - entry_p) / risk_per_share, 2)
 
-    highest_r = clean_float(meta.get("highest_r"), 0.0)
-    if highest_r <= 0.0:
-        highest_r = max(realized_r, round((highest_ltp - entry_p) / risk_per_share, 2))
+    # peak R is recomputed from the sampled peak price with the SAME R base (the stored highest_r may use another base)
+    highest_r = round(max(0.0, highest_ltp - entry_p) / risk_per_share, 2)
+    highest_r = max(highest_r, realized_r)
+    # worst excursion (MAE): lowest price seen while held, in R (<= 0)
+    lowest_ltp = clean_float(meta.get("lowest_ltp"), 0.0)
+    mae_r = round(min(0.0, (lowest_ltp - entry_p) / risk_per_share), 2) if lowest_ltp > 0 else None
+    entry_atr = clean_float(meta.get("entry_atr"), 0.0)
+    stop_atr_ratio = round(risk_per_share / entry_atr, 2) if (r_valid and entry_atr > 0) else None
 
     giveback_r = max(0.0, round(highest_r - realized_r, 2))
 
@@ -268,7 +310,7 @@ def record_trade_post_mortem(
         exit_p=exit_p,
         initial_sl=initial_sl,
         final_sl=final_sl,
-        last_trail_rule=last_trail_rule,
+        last_trail_rule=exit_stop_rule or last_trail_rule,
         explicit_reason=exit_reason
     )
 
@@ -293,13 +335,49 @@ def record_trade_post_mortem(
         "giveback_r": giveback_r,
         "exit_reason": resolved_reason,
         "insight": insight,
-        "notes": notes or ""
+        "notes": notes or "",
+        # ---- analytics fields (JSON only; trade_log.csv keeps its original columns) ----
+        "r_valid": r_valid,                    # False => original stop unknown, R is a 3% placeholder: exclude from R stats
+        "r_base_source": r_base_source or "unknown",
+        "risk_per_share": round(risk_per_share, 4),
+        "mfe_r": round(highest_r, 2),          # best excursion in R
+        "mae_r": mae_r,                        # worst excursion in R (<=0), None if never sampled
+        "entry_atr": round(entry_atr, 2) if entry_atr > 0 else None,
+        "stop_atr_ratio": stop_atr_ratio,      # initial stop distance in daily ATRs (median was 0.5 before this log)
+        "exit_source": exit_source or "unspecified",   # broker_fill | estimated_from_stop | journal_vwap | manual
+        "exit_stop_level": round(final_sl, 2),
+        "exit_stop_rule": exit_stop_rule or ("initial stop" if not stop_history else ""),
+        "stop_changes": len(stop_history),
+        "stop_history": stop_history[-12:],
+        "record_source": source
     }
+    # ---- setup attribution (frozen at entry by order_engine.capture_entry_context) ----
+    ctx = meta.get("entry_context") if isinstance(meta.get("entry_context"), dict) else {}
+    record.update({
+        "setup_tagged": bool(ctx),
+        "setup_in_candidates": ctx.get("in_candidates") if ctx else None,
+        "setup_source": ctx.get("source") or ("off_list" if ctx else None),
+        "setup_sources": ctx.get("sources") or [],
+        "setup_tier": ctx.get("tier"),
+        "setup_grade": ctx.get("grade"),
+        "setup_score": ctx.get("score"),
+        "setup_flags": ctx.get("flags") or [],
+        "setup_ipo": ctx.get("ipo_setup"),
+        "rs_at_entry": ctx.get("rs_rating"),
+        "rvol_at_entry": ctx.get("rvol"),
+        "regime_at_entry": ctx.get("regime"),
+        "entry_mode": ctx.get("entry_mode"),
+        "entry_path": ctx.get("entry_path"),
+    })
 
-    # Dedup check: Avoid duplicate record if logged within last 120 seconds for same symbol & qty
+    # Dedup. (a) same symbol/qty logged within 120s (double callbacks);
+    # (b) journal EOD rows (lowest quality: no tracked meta, VWAP exit) are skipped when this symbol already has a
+    #     post-mortem for the same exit date from the live engine - they used to add a second, wrong row per trade.
     existing_trades = load_trade_log_json()
     cutoff_time = time.time() - 120
     is_duplicate = False
+    if source == "journal_eod" and any(t.get("symbol") == sym and t.get("exit_date") == exit_date_str for t in existing_trades[-60:]):
+        is_duplicate = True
     for t in existing_trades[-10:]:
         if t.get("symbol") == sym and t.get("exit_date") == exit_date_str and t.get("qty") == qty:
             try:
@@ -336,7 +414,6 @@ def record_trade_post_mortem(
         try:
             from telegram_bot import send_topic_alert
             send_topic_alert("orders", alert_html)
-            send_topic_alert("risk_trailing", alert_html)
         except Exception as ex_tg:
             print(f"Notice sending post-mortem Telegram alert: {ex_tg}")
 
@@ -519,7 +596,7 @@ def seed_trade_log_from_journal(force: bool = False) -> int:
                 exit_p=exit_p,
                 initial_sl=initial_sl,
                 final_sl=exit_p,
-                last_trail_rule=notes
+                last_trail_rule=""   # Journal notes describe the setup, not the exit rule
             )
 
             rec = {
