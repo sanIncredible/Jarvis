@@ -72,8 +72,8 @@
       "match": true
     },
     "telegram_bot.py": {
-      "local_sha256": "c4e63a1dff84e86e82753b3d3d247fb0185665e4072c352244f9338d70ec0520",
-      "oci_sha256": "c4e63a1dff84e86e82753b3d3d247fb0185665e4072c352244f9338d70ec0520",
+      "local_sha256": "dd4326a373b68e35a3ae91f7a83cd8e12576afa5d5c013e486bb6e94d0046cb4",
+      "oci_sha256": "dd4326a373b68e35a3ae91f7a83cd8e12576afa5d5c013e486bb6e94d0046cb4",
       "match": true
     },
     "test_phase1_harden_v33.py": {
