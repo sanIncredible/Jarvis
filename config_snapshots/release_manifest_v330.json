@@ -32,8 +32,8 @@
       "match": true
     },
     "order_engine.py": {
-      "local_sha256": "f7c8043a25b473d1eb36cc3e13ff4e2f90b9e6e8b4016a04a5ef8d1e5d74d054",
-      "oci_sha256": "f7c8043a25b473d1eb36cc3e13ff4e2f90b9e6e8b4016a04a5ef8d1e5d74d054",
+      "local_sha256": "ca5d67bafe7e70f800f89a55d5eb5b3fbf68514ea20afd47bb7fb661e9b70cb2",
+      "oci_sha256": "ca5d67bafe7e70f800f89a55d5eb5b3fbf68514ea20afd47bb7fb661e9b70cb2",
       "match": true
     },
     "pre_flight_check.py": {
@@ -47,8 +47,8 @@
       "match": true
     },
     "shadow_execution_engine.py": {
-      "local_sha256": "b7bc9ad54e8d67e38e93c4183cc7c3fd05c4cd20d20bc466bcdd67a3f057e028",
-      "oci_sha256": "b7bc9ad54e8d67e38e93c4183cc7c3fd05c4cd20d20bc466bcdd67a3f057e028",
+      "local_sha256": "ab8963dae26a97985c63c9848731db66af8d18d49b8869536b819ce23fbbc5ea",
+      "oci_sha256": "ab8963dae26a97985c63c9848731db66af8d18d49b8869536b819ce23fbbc5ea",
       "match": true
     },
     "sync_earnings_calendar.py": {
