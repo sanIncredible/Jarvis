@@ -32,8 +32,8 @@
       "match": true
     },
     "order_engine.py": {
-      "local_sha256": "ca5d67bafe7e70f800f89a55d5eb5b3fbf68514ea20afd47bb7fb661e9b70cb2",
-      "oci_sha256": "ca5d67bafe7e70f800f89a55d5eb5b3fbf68514ea20afd47bb7fb661e9b70cb2",
+      "local_sha256": "5881956f31439c2f88945ebf7896466152eae72b2bedf515f71c53f0ca913bee",
+      "oci_sha256": "5881956f31439c2f88945ebf7896466152eae72b2bedf515f71c53f0ca913bee",
       "match": true
     },
     "pre_flight_check.py": {
@@ -77,8 +77,8 @@
       "match": true
     },
     "test_phase1_harden_v33.py": {
-      "local_sha256": "9e38945664bbbd7a22f05cbd3b9919f1d2473d8e8472282b296ea7b2c2685c69",
-      "oci_sha256": "9e38945664bbbd7a22f05cbd3b9919f1d2473d8e8472282b296ea7b2c2685c69",
+      "local_sha256": "231a4c56d24010a317d41595a2827ca33a78a38a40b476fd45fff444cdbe9a9f",
+      "oci_sha256": "231a4c56d24010a317d41595a2827ca33a78a38a40b476fd45fff444cdbe9a9f",
       "match": true
     },
     "tod_volume_profile.py": {
