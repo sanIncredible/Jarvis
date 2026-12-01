@@ -32,8 +32,8 @@
       "match": true
     },
     "order_engine.py": {
-      "local_sha256": "5881956f31439c2f88945ebf7896466152eae72b2bedf515f71c53f0ca913bee",
-      "oci_sha256": "5881956f31439c2f88945ebf7896466152eae72b2bedf515f71c53f0ca913bee",
+      "local_sha256": "6e8ffb99012ff87b13a4fe7a57aa20bfc850d3cac4ca047d985abdbf920703d4",
+      "oci_sha256": "6e8ffb99012ff87b13a4fe7a57aa20bfc850d3cac4ca047d985abdbf920703d4",
       "match": true
     },
     "pre_flight_check.py": {
@@ -72,8 +72,8 @@
       "match": true
     },
     "telegram_bot.py": {
-      "local_sha256": "d76142690aa3d32b8a82d4159afce80c5eaf32ce57d705654daca1be07a3fcad",
-      "oci_sha256": "d76142690aa3d32b8a82d4159afce80c5eaf32ce57d705654daca1be07a3fcad",
+      "local_sha256": "73731d39c3e828cf390fdfc88fbeaa7a9b9978f1e22e453bbfa428bc336dd896",
+      "oci_sha256": "73731d39c3e828cf390fdfc88fbeaa7a9b9978f1e22e453bbfa428bc336dd896",
       "match": true
     },
     "test_phase1_harden_v33.py": {
