@@ -32,8 +32,8 @@
       "match": true
     },
     "order_engine.py": {
-      "local_sha256": "6e8ffb99012ff87b13a4fe7a57aa20bfc850d3cac4ca047d985abdbf920703d4",
-      "oci_sha256": "6e8ffb99012ff87b13a4fe7a57aa20bfc850d3cac4ca047d985abdbf920703d4",
+      "local_sha256": "5b79774a39146b3777d8bd0c2789ec6da401cb33138fe1a811b159c0b360d244",
+      "oci_sha256": "5b79774a39146b3777d8bd0c2789ec6da401cb33138fe1a811b159c0b360d244",
       "match": true
     },
     "pre_flight_check.py": {
