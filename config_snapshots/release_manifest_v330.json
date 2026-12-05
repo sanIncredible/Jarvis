@@ -3,7 +3,7 @@
   "config_version": "v3.4.0-strict",
   "config_hash": "30a84ebf",
   "watchlist_hash": "3472a7cf",
-  "evaluated_files_count": 22,
+  "evaluated_files_count": 23,
   "all_matched": true,
   "files": {
     "candidate_scanner.py": {
@@ -27,8 +27,8 @@
       "match": true
     },
     "intraday_breadth_monitor.py": {
-      "local_sha256": "4a6da6ff06dc0f773d28e76af9e557997342b72a533669665d181260b5f46b91",
-      "oci_sha256": "4a6da6ff06dc0f773d28e76af9e557997342b72a533669665d181260b5f46b91",
+      "local_sha256": "7f8833bcf867bedd994e9e4396fe14d4e5e8767624ce0a0375009beb995f10d2",
+      "oci_sha256": "7f8833bcf867bedd994e9e4396fe14d4e5e8767624ce0a0375009beb995f10d2",
       "match": true
     },
     "order_engine.py": {
@@ -42,8 +42,13 @@
       "match": true
     },
     "pre_market_summary.py": {
-      "local_sha256": "209a7853e69e18fb605b28786a6540b1dd4c18130a5b721518d6d17e11f9264c",
-      "oci_sha256": "209a7853e69e18fb605b28786a6540b1dd4c18130a5b721518d6d17e11f9264c",
+      "local_sha256": "d7eb9a57eeb5fa44a354e8dfa354d655f1e6571e10a187e08e5c1d9b52046266",
+      "oci_sha256": "d7eb9a57eeb5fa44a354e8dfa354d655f1e6571e10a187e08e5c1d9b52046266",
+      "match": true
+    },
+    "regime_source.py": {
+      "local_sha256": "41dec705c81fe3904ab814a0258bd015ffd1b5603d72f06ae30382064d5feeaf",
+      "oci_sha256": "41dec705c81fe3904ab814a0258bd015ffd1b5603d72f06ae30382064d5feeaf",
       "match": true
     },
     "shadow_execution_engine.py": {
