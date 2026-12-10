@@ -32,8 +32,8 @@
       "match": true
     },
     "order_engine.py": {
-      "local_sha256": "5b79774a39146b3777d8bd0c2789ec6da401cb33138fe1a811b159c0b360d244",
-      "oci_sha256": "5b79774a39146b3777d8bd0c2789ec6da401cb33138fe1a811b159c0b360d244",
+      "local_sha256": "6a8cb084f97fb8dc87ee2fa2d3b6c865a75e932cfd146d95c319752b72852075",
+      "oci_sha256": "6a8cb084f97fb8dc87ee2fa2d3b6c865a75e932cfd146d95c319752b72852075",
       "match": true
     },
     "pre_flight_check.py": {
@@ -67,8 +67,8 @@
       "match": true
     },
     "sync_journal.py": {
-      "local_sha256": "9abb0bd94616c8476bcdb1e898c9c2552ddab1a64d2fd5a65be425dcc13451c2",
-      "oci_sha256": "9abb0bd94616c8476bcdb1e898c9c2552ddab1a64d2fd5a65be425dcc13451c2",
+      "local_sha256": "ad8141f254ff5af25f9cb3b8935932c1e601fa162a634c6a781b1e0eec1ad3b2",
+      "oci_sha256": "ad8141f254ff5af25f9cb3b8935932c1e601fa162a634c6a781b1e0eec1ad3b2",
       "match": true
     },
     "sync_to_cloud.py": {
@@ -77,8 +77,8 @@
       "match": true
     },
     "telegram_bot.py": {
-      "local_sha256": "2dfbf3ab0fd19e8517347a97f92df732a8e9ae48a069fbc414db52a3ce30832d",
-      "oci_sha256": "2dfbf3ab0fd19e8517347a97f92df732a8e9ae48a069fbc414db52a3ce30832d",
+      "local_sha256": "4774faee866373c7fe20819d4a31c7f8ad3ddf721a5e4e711606df017a34b730",
+      "oci_sha256": "4774faee866373c7fe20819d4a31c7f8ad3ddf721a5e4e711606df017a34b730",
       "match": true
     },
     "test_phase1_harden_v33.py": {
@@ -97,8 +97,8 @@
       "match": true
     },
     "trade_post_mortem.py": {
-      "local_sha256": "92551e5bb98ca8bea353c7ffe888de6b787f99e98f10bba72a1d9e80b534b80a",
-      "oci_sha256": "92551e5bb98ca8bea353c7ffe888de6b787f99e98f10bba72a1d9e80b534b80a",
+      "local_sha256": "dcca347334c72a977634db4e5a7a7016532a513a1fff1ba85e7364f8e40d7572",
+      "oci_sha256": "dcca347334c72a977634db4e5a7a7016532a513a1fff1ba85e7364f8e40d7572",
       "match": true
     },
     "upstox_tablet_scanner.py": {
